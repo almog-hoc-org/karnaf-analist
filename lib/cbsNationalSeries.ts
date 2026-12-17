@@ -1,9 +1,12 @@
 /**
- * Loader for CBS national-level series collected by the 10-year agent.
- * Source file: data/cbs_national_series.json
+ * Loader for the CBS national series — housing price index, construction
+ * input index, transactions, unsold stock.
+ * Source file: data/cbs_national_series.json, written nightly by
+ * scripts/collect-cbs-series.ts (lib/cbsSeries.ts) from the CBS.
  */
 import fs from "fs";
 import path from "path";
+import { sameCity } from "./cityAliases";
 
 export interface ConstructionInputRow {
   year: number;
@@ -53,6 +56,14 @@ export interface TxYearRow {
   note?: string;
 }
 
+/** New dwellings still for sale in the large cities (CBS, "דירות בעסקאות נדל״ן") */
+export interface UnsoldByCity {
+  snapshot_date: string;
+  report_id: string;
+  source_url: string;
+  cities: Array<{ city: string; units: number }>;
+}
+
 export interface CbsNationalSeries {
   lastUpdated: string;
   construction_input_index: ConstructionInputRow[];
@@ -62,14 +73,25 @@ export interface CbsNationalSeries {
   transactions_summary_by_year: TxYearRow[];
   transactions_quarterly_recent: Array<Record<string, unknown>>;
   stock_unsold_apartments_recent: Array<Record<string, unknown>>;
+  transactions_monthly_trend?: Array<{ period: string; total: number; new_units: number; existing_units: number }>;
+  unsold_by_city?: UnsoldByCity | null;
 }
 
 let cached: CbsNationalSeries | null = null;
+let cachedMtime = -1;
 
 const FILE_PATH = path.resolve(process.cwd(), "data", "cbs_national_series.json");
 
+/**
+ * The file, re-read when its mtime moves: scripts/collect-cbs-series.ts
+ * rewrites it nightly, and a process-lifetime memo kept the first version
+ * until the next deploy.
+ */
 export function getCbsNationalSeries(): CbsNationalSeries {
-  if (cached) return cached;
+  let mtime = 0;
+  try { mtime = fs.statSync(FILE_PATH).mtimeMs; } catch { /* missing */ }
+  if (cached && mtime === cachedMtime) return cached;
+  cachedMtime = mtime;
   if (!fs.existsSync(FILE_PATH)) {
     cached = {
       lastUpdated: "",
@@ -98,4 +120,15 @@ export function getCbsNationalSeries(): CbsNationalSeries {
     };
   }
   return cached!;
+}
+
+/**
+ * New dwellings still for sale in this city, as the latest CBS release states
+ * it — or null for a city the release does not list (it lists the cities of
+ * 100,000+ residents).
+ */
+export function unsoldForCity(cityName: string): { units: number; snapshot: string; reportId: string; sourceUrl: string } | null {
+  const u = getCbsNationalSeries().unsold_by_city;
+  const hit = u?.cities.find((c) => sameCity(c.city, cityName));
+  return u && hit ? { units: hit.units, snapshot: u.snapshot_date, reportId: u.report_id, sourceUrl: u.source_url } : null;
 }

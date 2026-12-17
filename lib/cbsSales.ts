@@ -3,11 +3,12 @@ import path from "path";
 
 /**
  * CBS (למ"ס) national apartment-transactions series: NEW (חדשות) vs
- * SECOND-HAND (יד שנייה), from data/cbs_national_series.json.
+ * SECOND-HAND (יד שנייה), from data/cbs_national_series.json — written nightly
+ * by scripts/collect-cbs-series.ts from the CBS release "דירות בעסקאות נדל״ן".
  *
- * Grain note (honesty): CBS publishes the new/second-hand SPLIT annually and in
- * rolling-quarter releases — NOT monthly (the monthly CBS release covers new
- * dwellings only). So this series is annual with the latest rolling quarter
+ * Grain note: the release carries the split month by month (original data);
+ * this view shows it annually, with the latest three months called out
+ * separately. So this series is annual with the latest rolling quarter
  * called out separately. Every number carries its CBS report id.
  */
 export interface CbsSalesYear {
@@ -31,28 +32,33 @@ export interface CbsSalesData {
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
 /**
- * Memoized result.
+ * Memoized result, per version of the file.
  *
  * This function is called from app/page.tsx — the homepage, on every request —
  * and it did far more than read a file: it re-parsed a 20KB JSON document,
  * rebuilt and re-sorted the year series, recomputed the latest quarter and
  * regenerated four Hebrew insight strings, every single time.
  *
- * The underlying file only changes when the refresh pipeline writes it, and a
- * write requires a process restart to matter anywhere else in the app, so a
- * process-lifetime memo is the right granularity. This mirrors the existing
- * pattern in lib/cbsNationalSeries.ts, which caches the very same file.
+ * The underlying file only changes when the nightly collector writes it, so the
+ * result is kept until the file's mtime moves — one stat per request instead of
+ * a parse, and a new release shows the morning after without a restart. The
+ * same rule as lib/cbsNationalSeries.ts, which caches the very same file.
  *
  * `undefined` = not computed yet; `null` = computed and the file was unusable
  * (so a missing file is not retried on every request either).
  */
 let cached: CbsSalesData | null | undefined;
+let cachedMtime = -1;
 
 export function loadCbsSales(): CbsSalesData | null {
-  if (cached !== undefined) return cached;
+  const file = path.join(process.cwd(), "data", "cbs_national_series.json");
+  let mtime = 0;
+  try { mtime = fs.statSync(file).mtimeMs; } catch { /* missing — handled below */ }
+  if (cached !== undefined && mtime === cachedMtime) return cached;
+  cachedMtime = mtime;
   let raw: Record<string, unknown>;
   try {
-    raw = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "cbs_national_series.json"), "utf8"));
+    raw = JSON.parse(fs.readFileSync(file, "utf8"));
   } catch {
     cached = null;
     return null;

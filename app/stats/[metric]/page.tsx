@@ -372,8 +372,9 @@ export default async function StatPage({ params }: PageProps) {
         </div>
 
         <p className="text-2xs text-slate-500 mt-4">
-          מדד מחירי תשומה בבנייה למגורים — מודד את השינוי בעלויות חומרי הגלם, העבודה והציוד בבנייה. מקור: למ&quot;ס.
-          ערכים לפני 2019 נאספו ממאגרי מידע משניים — סומנו &quot;medium&quot; מהימנות. ערכים מ-2020 ואילך אומתו ישירות מול הודעות לעיתונות של למ&quot;ס.
+          מדד מחירי תשומה בבנייה למגורים — מודד את השינוי בעלויות חומרי הגלם, העבודה והציוד בבנייה. מקור: ממשק המדדים של הלמ&quot;ס,
+          מתעדכן אוטומטית. שינוי שנתי = דצמבר מול דצמבר; בשנה השוטפת — החודש האחרון מול אותו חודש אשתקד. רמת המדד מוצגת רק לשנים שעל הבסיס הנוכחי.
+          שנים מוקדמות שמחוץ לטווח הממשק נשארו מהאיסוף הקודם, עם רמת המהימנות שסומנה להן.
         </p>
       </main>
     );
@@ -421,6 +422,24 @@ export default async function StatPage({ params }: PageProps) {
           </div>
         </div>
 
+        {(() => {
+          const latest = monthly.at(-1);
+          if (!latest?.district_breakdown?.length) return null;
+          return (
+            <div className="mb-6">
+              <h3 className="text-lg font-bold text-slate-900 mb-2">לפי מחוז — {latest.period}</h3>
+              <p className="text-2xs text-slate-500 mb-2">שינוי לעומת אותה תקופה אשתקד</p>
+              <div className="flex flex-wrap gap-2">
+                {latest.district_breakdown.map((d) => (
+                  <span key={d.district} className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-sm">
+                    <span className="font-bold text-slate-800">{d.district}</span> <TrendCell pct={d.yoy_pct} />
+                  </span>
+                ))}
+              </div>
+            </div>
+          );
+        })()}
+
         <h3 className="text-lg font-bold text-slate-900 mb-3">שינויים שנתיים</h3>
         <div className="glass-card overflow-hidden">
           <div className={`h-1 bg-gradient-to-l ${a.bar}`} />
@@ -458,8 +477,8 @@ export default async function StatPage({ params }: PageProps) {
         </div>
 
         <p className="text-2xs text-slate-500 mt-4">
-          מדד מחירי דירות — שינוי % במחירי דירות יד שנייה לפי מתודולוגיית למ&quot;ס. מקורות: הודעות לעיתונות
-          של למ&quot;ס (פרסומים 047/2023-2026, 052/2026 ועוד), אומת מול Calcalist, Ynet, Nadlan Center.
+          מדד מחירי דירות של הלמ&quot;ס (בעלות על דירות, ממוצע דו-חודשי — תקופה &quot;08/09&quot; היא אוגוסט-ספטמבר). מקור: ממשק המדדים של הלמ&quot;ס,
+          מתעדכן אוטומטית. שינוי שנתי = דצמבר מול דצמבר; בשנה השוטפת — החודש האחרון מול אותו חודש אשתקד.
         </p>
       </main>
     );

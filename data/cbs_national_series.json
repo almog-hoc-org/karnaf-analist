@@ -1,10 +1,10 @@
 {
-  "lastUpdated": "2026-05-17",
+  "lastUpdated": "2026-12-17",
   "construction_input_index": [
     {
       "year": 2016,
       "annual_yoy_pct": 1.5,
-      "approx_index": 109.0,
+      "approx_index": null,
       "source_url": "https://www.kantahome.com/forecasts-and-indexes/construction-index",
       "confidence": "medium",
       "note": "Cited as 109.0 with 1.5% YoY by Kantahome historical table; could not be cross-checked against the CBS PDF directly in this run."
@@ -12,245 +12,579 @@
     {
       "year": 2017,
       "annual_yoy_pct": 1.9,
-      "approx_index": 111.1,
+      "approx_index": null,
       "source_url": "https://www.kantahome.com/forecasts-and-indexes/construction-index",
       "confidence": "medium"
     },
     {
       "year": 2018,
-      "annual_yoy_pct": 1.5,
+      "annual_yoy_pct": 2,
       "approx_index": null,
-      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-תשומה-בבנייה-למגורים.aspx",
-      "confidence": "low",
-      "note": "Approximate; mid-cycle moderate rise consistent with kantahome/Mizrahi historical table."
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "confidence": "high"
     },
     {
       "year": 2019,
       "annual_yoy_pct": 1.1,
       "approx_index": null,
-      "source_url": "https://www.globes.co.il/news/article.aspx?did=1001502428",
-      "confidence": "high",
-      "note": "Globes explicitly cited 1.1% for 2019."
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "confidence": "high"
     },
     {
       "year": 2020,
       "annual_yoy_pct": 0.5,
       "approx_index": null,
-      "source_url": "https://www.calcalist.co.il/real-estate/article/byzxa5hpkx",
-      "confidence": "high",
-      "note": "Quoted in multiple outlets as 0.5% — the lowest of the decade, driven by Covid demand drop."
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "confidence": "high"
     },
     {
       "year": 2021,
       "annual_yoy_pct": 5.6,
       "approx_index": null,
-      "source_url": "https://www.globes.co.il/news/article.aspx?did=1001502428",
-      "confidence": "high",
-      "note": "11x the 2020 rate, attributed to supply-chain shocks. Cross-checked Calcalist & Globes."
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "confidence": "high"
     },
     {
       "year": 2022,
       "annual_yoy_pct": 4.8,
       "approx_index": null,
-      "source_url": "https://www.mizrahi-tefahot.co.il/brokerage/construction-index/",
-      "confidence": "medium",
-      "note": "Sources differ: 3.3% (one outlet) vs 4.8% (another). 4.8% is the more commonly cited figure for the calendar year."
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "confidence": "high"
     },
     {
       "year": 2023,
-      "annual_yoy_pct": 2.0,
+      "annual_yoy_pct": 2,
       "approx_index": null,
-      "source_url": "https://www.cbs.gov.il/he/publications/madad/pages/2023/מדד-מחירי-תשומה-בבנייה-למגורים-מאי-2023.aspx",
-      "confidence": "high",
-      "note": "Cumulative change of 2.0% in 2023 quoted by multiple sources; war-related labour shortage emerged late in the year."
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "confidence": "high"
     },
     {
       "year": 2024,
       "annual_yoy_pct": 2.9,
       "approx_index": null,
-      "source_url": "https://www.cbs.gov.il/he/mediarelease/Madad/DocLib/2024/119/10_24_119b.pdf",
-      "confidence": "high",
-      "note": "CBS-reported 2.9% rise (labour +4.8%, materials +1.2%)."
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "confidence": "high"
     },
     {
       "year": 2025,
-      "annual_yoy_pct": 5.0,
-      "approx_index": null,
-      "source_url": "https://www.kantahome.com/forecasts-and-indexes/construction-index",
+      "annual_yoy_pct": 5.1,
+      "approx_index": 101.2,
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
       "confidence": "high",
-      "note": "January 2025 alone +2.6% MoM (5.3% YoY); full-year 2025 +5.0%. Driven by +9.1% wages component."
+      "base": "2025 יולי"
     },
     {
       "year": 2026,
-      "annual_yoy_pct_ytd": 0.5,
-      "approx_index": null,
-      "source_url": "https://www.kantahome.com/forecasts-and-indexes/construction-index",
-      "confidence": "medium",
-      "note": "YTD through Apr 2026 only +0.5%; forecasters expect 4-6% full-year. Trailing-12-month Jan2025→Jan2026 was +2.5%."
+      "annual_yoy_pct_ytd": 3.7,
+      "approx_index": 104.8,
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "confidence": "high",
+      "note": "עד חודש 11",
+      "base": "2025 יולי"
     }
   ],
   "housing_price_index_annual": [
     {
       "year": 2016,
-      "annual_yoy_pct": 8.0,
+      "annual_yoy_pct": 8,
       "source_url": "https://www.ynet.co.il/articles/0,7340,L-4845678,00.html",
       "confidence": "high",
-      "note": "Press reported 'apartments rose 8% YoY' for calendar 2016."
+      "note": "Press reported 'apartments rose 8% YoY' for calendar 2016.",
+      "annual_pct_change": 8
     },
     {
       "year": 2017,
-      "annual_yoy_pct": 2.0,
+      "annual_yoy_pct": 2,
       "source_url": "https://mashcantaman.co.il/מדד-מחירי-הדירות/",
       "confidence": "high",
-      "note": "Lowest annual rise since 2009; Q4 2017 saw declines in Jerusalem (-5.1%), South (-1.5%), Tel Aviv (-0.8%)."
+      "note": "Lowest annual rise since 2009; Q4 2017 saw declines in Jerusalem (-5.1%), South (-1.5%), Tel Aviv (-0.8%).",
+      "annual_pct_change": 2
     },
     {
       "year": 2018,
-      "annual_yoy_pct": -0.7,
-      "source_url": "https://he.wikipedia.org/wiki/משבר_הדיור_בישראל",
-      "confidence": "medium",
-      "note": "Mild decline year — first three quarters showed price falls due to rising supply and weak demand."
+      "annual_pct_change": -0.8,
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "source_name": "למ״ס — מדד מחירי הדירות",
+      "confidence": "high"
     },
     {
       "year": 2019,
-      "annual_yoy_pct": 1.9,
-      "source_url": "https://www.ynet.co.il/articles/0,7340,L-5354850,00.html",
-      "confidence": "medium",
-      "note": "Recovery year; CBS reported ~2% national rise with intermittent monthly falls."
+      "annual_pct_change": 4.2,
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "source_name": "למ״ס — מדד מחירי הדירות",
+      "confidence": "high"
     },
     {
       "year": 2020,
-      "annual_yoy_pct": 4.9,
-      "source_url": "https://www.contact.org.il/index/article-defaults/מדד-מחירי-דירות-2020",
-      "confidence": "high",
-      "note": "Calendar-2020 nationwide +4.9% despite a brief Apr-Jun Covid dip of -0.7%."
+      "annual_pct_change": 4,
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "source_name": "למ״ס — מדד מחירי הדירות",
+      "confidence": "high"
     },
     {
       "year": 2021,
-      "annual_yoy_pct": 11.3,
-      "source_url": "https://www.ynet.co.il/economy/article/FLTXJ3HAH",
-      "confidence": "high",
-      "note": "CBS confirmed 11.3% calendar-2021 rise — biggest since 2008 boom; new-builds +11.6%."
+      "annual_pct_change": 13.1,
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "source_name": "למ״ס — מדד מחירי הדירות",
+      "confidence": "high"
     },
     {
       "year": 2022,
-      "annual_yoy_pct": 14.6,
-      "source_url": "https://www.nadlancenter.co.il/article/7359",
-      "confidence": "high",
-      "note": "Peak of cycle: Oct 2021→Oct 2022 ~20% YoY; calendar 2022 closed at +14.6% before BoI rate hikes cooled the market in Q4."
+      "annual_pct_change": 14.7,
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "source_name": "למ״ס — מדד מחירי הדירות",
+      "confidence": "high"
     },
     {
       "year": 2023,
-      "annual_yoy_pct": -1.4,
-      "source_url": "https://klikatnadlan.co.il/housingpricesindex/",
-      "confidence": "high",
-      "note": "First annual decline of the decade: Oct22→Oct23 -1.4%. War's onset froze the market."
+      "annual_pct_change": -1,
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "source_name": "למ״ס — מדד מחירי הדירות",
+      "confidence": "high"
     },
     {
       "year": 2024,
-      "annual_yoy_pct": 7.7,
-      "source_url": "https://www.calcalist.co.il/real-estate/article/bjsvfsznke",
-      "confidence": "high",
-      "note": "CBS-confirmed CY2024 +7.7%; led by Tel Aviv district +10.3%, North +9.9%, Haifa +9.5%."
+      "annual_pct_change": 7.7,
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "source_name": "למ״ס — מדד מחירי הדירות",
+      "confidence": "high"
     },
     {
       "year": 2025,
-      "annual_yoy_pct": -0.1,
-      "source_url": "https://klikatnadlan.co.il/cbshousingnov25/",
+      "annual_pct_change": -1,
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "source_name": "למ״ס — מדד מחירי הדירות",
+      "confidence": "high"
+    },
+    {
+      "year": 2026,
+      "annual_pct_change": -0.7,
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "source_name": "למ״ס — מדד מחירי הדירות",
       "confidence": "high",
-      "note": "Eight consecutive months of declines totalling -2.6% (Jan-Oct 2025); rebound of +0.7% in Oct-Nov 2025 pulled the calendar year to roughly flat (-0.1%)."
+      "note": "עד חודש 9 (שינוי מול אותו חודש אשתקד)"
     }
   ],
   "monthly_price_index_recent": [
     {
-      "period": "2024-03 (mar-apr period)",
-      "mom_pct": null,
-      "yoy_pct": 5.0,
-      "national_index": null,
-      "source_url": "https://www.cbs.gov.il/he/mediarelease/Madad/DocLib/2024/120/10_24_120b.pdf",
-      "report_id": "120/2024",
-      "confidence": "medium"
-    },
-    {
-      "period": "2024-12 to 2025-01",
-      "mom_pct": 1.2,
-      "yoy_pct": 7.7,
-      "national_index": null,
-      "source_url": "https://www.broker-re.co.il/madaddirotdecemberjanuary25/",
-      "confidence": "high",
-      "note": "All six districts positive: Jerusalem +3.0, North +1.8, Haifa +0.1, Center +0.2, Tel Aviv +1.8, South +1.1."
-    },
-    {
-      "period": "2025-04 to 2025-05",
-      "mom_pct": null,
-      "yoy_pct": null,
-      "cumulative_pct_since_may": "+0.0 (start of -2.4% slide)",
-      "source_url": "https://www.calcalist.co.il/local_news/article/bktlioee11g",
-      "confidence": "medium",
-      "note": "May 2025 was the peak before the -2.4% cumulative fall through October."
-    },
-    {
-      "period": "2025-08 (jul-aug)",
-      "mom_pct": -0.3,
-      "yoy_pct": null,
-      "source_url": "https://www.facebook.com/hasbaraLamas/posts/...",
-      "confidence": "medium",
-      "note": "CBS Facebook post quoted -0.3% bi-monthly."
-    },
-    {
-      "period": "2025-09 to 2025-10",
-      "mom_pct": -0.5,
-      "yoy_pct": null,
-      "source_url": "https://klikatnadlan.co.il/octhousing2025/",
+      "period": "2025-09/10",
+      "national_mom_pct": 0.6,
+      "national_yoy_pct": -0.1,
+      "new_dwellings_yoy_pct": -1.1,
+      "district_breakdown": [
+        {
+          "district": "ירושלים",
+          "yoy_pct": 10
+        },
+        {
+          "district": "צפון",
+          "yoy_pct": 5.4
+        },
+        {
+          "district": "חיפה",
+          "yoy_pct": 0.5
+        },
+        {
+          "district": "מרכז",
+          "yoy_pct": -3
+        },
+        {
+          "district": "תל אביב",
+          "yoy_pct": -3.6
+        },
+        {
+          "district": "דרום",
+          "yoy_pct": 1
+        }
+      ],
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "source_name": "למ״ס — מדד מחירי הדירות",
       "confidence": "high"
     },
     {
-      "period": "2025-10 to 2025-11",
-      "mom_pct": 0.7,
-      "yoy_pct": null,
-      "source_url": "https://www.nadlancenter.co.il/article/13713",
-      "confidence": "high",
-      "note": "End of 8-month slide. District YoY: Jerusalem +9.4, North +5.4, Haifa +0.5, South +1.2, Center -2.9, Tel Aviv -2.8."
+      "period": "2025-10/11",
+      "national_mom_pct": 0.8,
+      "national_yoy_pct": 0.3,
+      "new_dwellings_yoy_pct": -1,
+      "district_breakdown": [
+        {
+          "district": "ירושלים",
+          "yoy_pct": 10.2
+        },
+        {
+          "district": "צפון",
+          "yoy_pct": 4.8
+        },
+        {
+          "district": "חיפה",
+          "yoy_pct": 0.7
+        },
+        {
+          "district": "מרכז",
+          "yoy_pct": -3.2
+        },
+        {
+          "district": "תל אביב",
+          "yoy_pct": -2.1
+        },
+        {
+          "district": "דרום",
+          "yoy_pct": 1.5
+        }
+      ],
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "source_name": "למ״ס — מדד מחירי הדירות",
+      "confidence": "high"
     },
     {
-      "period": "2025-11 to 2025-12",
-      "mom_pct": 0.0,
-      "yoy_pct": null,
-      "source_url": "https://www.calcalist.co.il/local_news/article/b1cxhd8rwx",
-      "confidence": "high",
-      "note": "December index unchanged after the November rebound."
+      "period": "2025-11/12",
+      "national_mom_pct": -0.1,
+      "national_yoy_pct": -1,
+      "new_dwellings_yoy_pct": -2.8,
+      "district_breakdown": [
+        {
+          "district": "ירושלים",
+          "yoy_pct": 6
+        },
+        {
+          "district": "צפון",
+          "yoy_pct": 3
+        },
+        {
+          "district": "חיפה",
+          "yoy_pct": 0.8
+        },
+        {
+          "district": "מרכז",
+          "yoy_pct": -3.9
+        },
+        {
+          "district": "תל אביב",
+          "yoy_pct": -3.3
+        },
+        {
+          "district": "דרום",
+          "yoy_pct": 0.8
+        }
+      ],
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "source_name": "למ״ס — מדד מחירי הדירות",
+      "confidence": "high"
     },
     {
-      "period": "2025-12 to 2026-01",
-      "mom_pct": "approx 0",
-      "yoy_pct": null,
-      "source_url": "https://www.themarker.com/allnews/2026-01-15/ty-article/0000019b-c192-d484-a9bf-cbfa47e60000",
-      "confidence": "medium"
+      "period": "2025-12/01",
+      "national_mom_pct": -0.1,
+      "national_yoy_pct": -1.7,
+      "new_dwellings_yoy_pct": -4.1,
+      "district_breakdown": [
+        {
+          "district": "ירושלים",
+          "yoy_pct": 3.5
+        },
+        {
+          "district": "צפון",
+          "yoy_pct": 2.2
+        },
+        {
+          "district": "חיפה",
+          "yoy_pct": 0.9
+        },
+        {
+          "district": "מרכז",
+          "yoy_pct": -2.7
+        },
+        {
+          "district": "תל אביב",
+          "yoy_pct": -5.3
+        },
+        {
+          "district": "דרום",
+          "yoy_pct": 0.4
+        }
+      ],
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "source_name": "למ״ס — מדד מחירי הדירות",
+      "confidence": "high"
     },
     {
-      "period": "2026-01 to 2026-02",
-      "mom_pct": -0.1,
-      "yoy_pct": -1.7,
-      "source_url": "https://www.cbs.gov.il/he/mediarelease/Madad/DocLib/2026/052/10_26_052b.pdf",
-      "report_id": "052/2026",
-      "confidence": "high",
-      "note": "District MoM: Jerusalem -0.7, Tel Aviv -0.7, North +0.9, Haifa +0.3, Center +0.5, South +0.2. District YoY: Jerusalem +4.0, North +2.2, Haifa +0.5, South +0.4, Center -3.1, Tel Aviv -5.1. New-builds component -4% YoY."
+      "period": "2026-01/02",
+      "national_mom_pct": 0.4,
+      "national_yoy_pct": -1.1,
+      "new_dwellings_yoy_pct": -4,
+      "district_breakdown": [
+        {
+          "district": "ירושלים",
+          "yoy_pct": 3.9
+        },
+        {
+          "district": "צפון",
+          "yoy_pct": 1.5
+        },
+        {
+          "district": "חיפה",
+          "yoy_pct": 1.2
+        },
+        {
+          "district": "מרכז",
+          "yoy_pct": -2.6
+        },
+        {
+          "district": "תל אביב",
+          "yoy_pct": -3.4
+        },
+        {
+          "district": "דרום",
+          "yoy_pct": -0.3
+        }
+      ],
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "source_name": "למ״ס — מדד מחירי הדירות",
+      "confidence": "high"
     },
     {
-      "period": "2026-02 to 2026-03",
-      "mom_pct": 0.8,
-      "yoy_pct": null,
-      "source_url": "https://magdilim.co.il/160220260953/",
-      "confidence": "medium",
-      "note": "Tel Aviv & Jerusalem leading rebound."
+      "period": "2026-02/03",
+      "national_mom_pct": -0.4,
+      "national_yoy_pct": -1.3,
+      "new_dwellings_yoy_pct": -4.2,
+      "district_breakdown": [
+        {
+          "district": "ירושלים",
+          "yoy_pct": 0.8
+        },
+        {
+          "district": "צפון",
+          "yoy_pct": 2.2
+        },
+        {
+          "district": "חיפה",
+          "yoy_pct": -0.5
+        },
+        {
+          "district": "מרכז",
+          "yoy_pct": -3.1
+        },
+        {
+          "district": "תל אביב",
+          "yoy_pct": -1.4
+        },
+        {
+          "district": "דרום",
+          "yoy_pct": -1.3
+        }
+      ],
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "source_name": "למ״ס — מדד מחירי הדירות",
+      "confidence": "high"
     },
     {
-      "period": "2026-03 to 2026-04",
-      "mom_pct": "positive (resumed rise)",
-      "yoy_pct": null,
-      "source_url": "https://www.themarker.com/news/2026-05-15/ty-article/.premium/0000019e-2a6a-d1fe-affe-3beef9cb0001",
-      "confidence": "medium",
-      "note": "CPI +1.2% in April; housing prices resumed rising after two flat months."
+      "period": "2026-03/04",
+      "national_mom_pct": -1.2,
+      "national_yoy_pct": -2.1,
+      "new_dwellings_yoy_pct": -4,
+      "district_breakdown": [
+        {
+          "district": "ירושלים",
+          "yoy_pct": 0.4
+        },
+        {
+          "district": "צפון",
+          "yoy_pct": 1.1
+        },
+        {
+          "district": "חיפה",
+          "yoy_pct": -2.5
+        },
+        {
+          "district": "מרכז",
+          "yoy_pct": -3.5
+        },
+        {
+          "district": "תל אביב",
+          "yoy_pct": -2.4
+        },
+        {
+          "district": "דרום",
+          "yoy_pct": -0.9
+        }
+      ],
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "source_name": "למ״ס — מדד מחירי הדירות",
+      "confidence": "high"
+    },
+    {
+      "period": "2026-04/05",
+      "national_mom_pct": 0.1,
+      "national_yoy_pct": -1.6,
+      "new_dwellings_yoy_pct": -2,
+      "district_breakdown": [
+        {
+          "district": "ירושלים",
+          "yoy_pct": 2.3
+        },
+        {
+          "district": "צפון",
+          "yoy_pct": 1.4
+        },
+        {
+          "district": "חיפה",
+          "yoy_pct": -1.6
+        },
+        {
+          "district": "מרכז",
+          "yoy_pct": -3.9
+        },
+        {
+          "district": "תל אביב",
+          "yoy_pct": -2
+        },
+        {
+          "district": "דרום",
+          "yoy_pct": -0.2
+        }
+      ],
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "source_name": "למ״ס — מדד מחירי הדירות",
+      "confidence": "high"
+    },
+    {
+      "period": "2026-05/06",
+      "national_mom_pct": 0.1,
+      "national_yoy_pct": -1.4,
+      "new_dwellings_yoy_pct": -1,
+      "district_breakdown": [
+        {
+          "district": "ירושלים",
+          "yoy_pct": 1.7
+        },
+        {
+          "district": "צפון",
+          "yoy_pct": 0.6
+        },
+        {
+          "district": "חיפה",
+          "yoy_pct": -2.3
+        },
+        {
+          "district": "מרכז",
+          "yoy_pct": -3.2
+        },
+        {
+          "district": "תל אביב",
+          "yoy_pct": -1.3
+        },
+        {
+          "district": "דרום",
+          "yoy_pct": -0.6
+        }
+      ],
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "source_name": "למ״ס — מדד מחירי הדירות",
+      "confidence": "high"
+    },
+    {
+      "period": "2026-06/07",
+      "national_mom_pct": -0.7,
+      "national_yoy_pct": -1.9,
+      "new_dwellings_yoy_pct": -0.6,
+      "district_breakdown": [
+        {
+          "district": "ירושלים",
+          "yoy_pct": -0.6
+        },
+        {
+          "district": "צפון",
+          "yoy_pct": -0.6
+        },
+        {
+          "district": "חיפה",
+          "yoy_pct": -1.7
+        },
+        {
+          "district": "מרכז",
+          "yoy_pct": -2.9
+        },
+        {
+          "district": "תל אביב",
+          "yoy_pct": -2
+        },
+        {
+          "district": "דרום",
+          "yoy_pct": -1.3
+        }
+      ],
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "source_name": "למ״ס — מדד מחירי הדירות",
+      "confidence": "high"
+    },
+    {
+      "period": "2026-07/08",
+      "national_mom_pct": -0.3,
+      "national_yoy_pct": -1.6,
+      "new_dwellings_yoy_pct": -0.1,
+      "district_breakdown": [
+        {
+          "district": "ירושלים",
+          "yoy_pct": -0.5
+        },
+        {
+          "district": "צפון",
+          "yoy_pct": -0.1
+        },
+        {
+          "district": "חיפה",
+          "yoy_pct": 0.5
+        },
+        {
+          "district": "מרכז",
+          "yoy_pct": -2.4
+        },
+        {
+          "district": "תל אביב",
+          "yoy_pct": -2.3
+        },
+        {
+          "district": "דרום",
+          "yoy_pct": -1.6
+        }
+      ],
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "source_name": "למ״ס — מדד מחירי הדירות",
+      "confidence": "high"
+    },
+    {
+      "period": "2026-08/09",
+      "national_mom_pct": 0.2,
+      "national_yoy_pct": -0.7,
+      "new_dwellings_yoy_pct": 0.4,
+      "district_breakdown": [
+        {
+          "district": "ירושלים",
+          "yoy_pct": -0.6
+        },
+        {
+          "district": "צפון",
+          "yoy_pct": -0.9
+        },
+        {
+          "district": "חיפה",
+          "yoy_pct": 1.8
+        },
+        {
+          "district": "מרכז",
+          "yoy_pct": -1.6
+        },
+        {
+          "district": "תל אביב",
+          "yoy_pct": -0.3
+        },
+        {
+          "district": "דרום",
+          "yoy_pct": 0
+        }
+      ],
+      "source_url": "https://www.cbs.gov.il/he/subjects/Pages/מדד-מחירי-דירות.aspx",
+      "source_name": "למ״ס — מדד מחירי הדירות",
+      "confidence": "high"
     }
   ],
   "transactions_summary_by_year": [
@@ -267,12 +601,13 @@
       "total_transactions": 102330,
       "source_url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2023/047/04_23_047b.pdf",
       "report_id": "047/2023",
-      "confidence": "high"
+      "confidence": "high",
+      "yoy_pct": -29.4
     },
     {
       "year": 2023,
       "total_transactions": 66590,
-      "yoy_pct": -35.0,
+      "yoy_pct": -34.9,
       "new_units": 27930,
       "existing_units": 38660,
       "source_url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2024/047/04_24_047b.pdf",
@@ -282,24 +617,25 @@
     },
     {
       "year": 2024,
-      "total_transactions": 103097,
-      "yoy_pct": 54.8,
-      "new_units": 45902,
-      "existing_units": 57195,
-      "source_url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2025/047/04_25_047b.pdf",
-      "report_id": "047/2025",
-      "confidence": "high"
+      "total_transactions": 102501,
+      "new_units": 45322,
+      "existing_units": 57179,
+      "new_subsidized_units": 9544,
+      "source_url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2026/398/04_26_398b.pdf",
+      "report_id": "398/2026",
+      "confidence": "high",
+      "yoy_pct": 53.9
     },
     {
       "year": 2025,
-      "total_transactions": 90690,
-      "yoy_pct": -11.9,
-      "new_units": 34030,
-      "existing_units": 56660,
-      "source_url": "https://www.cbs.gov.il/he/mediarelease/pages/2026/דירות-בעסקאות-נדלן-סיכום-שנת-2025.aspx",
-      "report_id": "047/2026",
+      "total_transactions": 89835,
+      "new_units": 33711,
+      "existing_units": 56124,
+      "new_subsidized_units": 10150,
+      "source_url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2026/398/04_26_398b.pdf",
+      "report_id": "398/2026",
       "confidence": "high",
-      "note": "37.5% new, 62.5% existing. Q4 2025 ~21,710 deals (-8.8% QoQ)."
+      "yoy_pct": -12.4
     }
   ],
   "transactions_quarterly_recent": [
@@ -349,13 +685,24 @@
     {
       "period": "2026-Q1 (Jan-Mar)",
       "total_transactions": 22350,
-      "yoy_pct": -10.0,
+      "yoy_pct": -10,
       "yoy_pct_seasonally_adjusted": -12.7,
       "new_share_pct": 36.3,
       "new_subsidized_pct_of_new": 24.7,
       "existing_units": 14240,
       "source_url": "https://www.ynet.co.il/economy/article/r1yli1xjzx",
       "source_report": "CBS Q1 2026 transactions release (approx May 2026)",
+      "confidence": "high"
+    },
+    {
+      "period": "2026-08 to 2026-10",
+      "total_transactions": 21113,
+      "new_units": 9398,
+      "existing_units": 11715,
+      "new_share_pct": 44.5,
+      "yoy_pct": 6.1,
+      "source_url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2026/398/04_26_398b.pdf",
+      "report_id": "398/2026",
       "confidence": "high"
     }
   ],
@@ -581,6 +928,909 @@
       "source_url": "https://klikatnadlan.co.il/cbssalesnovjan2026/",
       "confidence": "high",
       "note": "All-time record; TA-Yafo 10,540, Jerusalem 10,370."
+    },
+    {
+      "snapshot_date": "2026-10",
+      "national_unsold_new": 86584,
+      "original_data": 84585,
+      "months_of_inventory": 24.6,
+      "by_district": [
+        {
+          "district": "מחוז ירושלים",
+          "units": 13947
+        },
+        {
+          "district": "מחוז צפון",
+          "units": 2563
+        },
+        {
+          "district": "מחוז חיפה",
+          "units": 6732
+        },
+        {
+          "district": "מחוז מרכז",
+          "units": 21186
+        },
+        {
+          "district": "מחוז תל אביב",
+          "units": 26938
+        },
+        {
+          "district": "מחוז דרום",
+          "units": 10320
+        },
+        {
+          "district": "אזור יהודה והשומרון",
+          "units": 2899
+        }
+      ],
+      "source_url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2026/398/04_26_398b.pdf",
+      "report_id": "398/2026",
+      "confidence": "high",
+      "note": "נתוני מגמה של הלמ״ס"
     }
-  ]
+  ],
+  "source": "למ״ס — API המדדים והודעה 398/2026 (2026-12-10)",
+  "transactions_monthly_trend": [
+    {
+      "period": "2016-01",
+      "total": 7886,
+      "new_units": 2705,
+      "existing_units": 5163
+    },
+    {
+      "period": "2016-02",
+      "total": 7959,
+      "new_units": 2771,
+      "existing_units": 5183
+    },
+    {
+      "period": "2016-03",
+      "total": 8018,
+      "new_units": 2826,
+      "existing_units": 5201
+    },
+    {
+      "period": "2016-04",
+      "total": 8041,
+      "new_units": 2859,
+      "existing_units": 5205
+    },
+    {
+      "period": "2016-05",
+      "total": 8016,
+      "new_units": 2863,
+      "existing_units": 5189
+    },
+    {
+      "period": "2016-06",
+      "total": 7939,
+      "new_units": 2833,
+      "existing_units": 5149
+    },
+    {
+      "period": "2016-07",
+      "total": 7816,
+      "new_units": 2770,
+      "existing_units": 5086
+    },
+    {
+      "period": "2016-08",
+      "total": 7656,
+      "new_units": 2679,
+      "existing_units": 5008
+    },
+    {
+      "period": "2016-09",
+      "total": 7469,
+      "new_units": 2568,
+      "existing_units": 4928
+    },
+    {
+      "period": "2016-10",
+      "total": 7273,
+      "new_units": 2448,
+      "existing_units": 4852
+    },
+    {
+      "period": "2016-11",
+      "total": 7088,
+      "new_units": 2333,
+      "existing_units": 4789
+    },
+    {
+      "period": "2016-12",
+      "total": 6934,
+      "new_units": 2238,
+      "existing_units": 4739
+    },
+    {
+      "period": "2017-01",
+      "total": 6825,
+      "new_units": 2175,
+      "existing_units": 4701
+    },
+    {
+      "period": "2017-02",
+      "total": 6768,
+      "new_units": 2149,
+      "existing_units": 4673
+    },
+    {
+      "period": "2017-03",
+      "total": 6756,
+      "new_units": 2160,
+      "existing_units": 4647
+    },
+    {
+      "period": "2017-04",
+      "total": 6774,
+      "new_units": 2199,
+      "existing_units": 4619
+    },
+    {
+      "period": "2017-05",
+      "total": 6801,
+      "new_units": 2254,
+      "existing_units": 4585
+    },
+    {
+      "period": "2017-06",
+      "total": 6824,
+      "new_units": 2308,
+      "existing_units": 4549
+    },
+    {
+      "period": "2017-07",
+      "total": 6837,
+      "new_units": 2351,
+      "existing_units": 4518
+    },
+    {
+      "period": "2017-08",
+      "total": 6848,
+      "new_units": 2377,
+      "existing_units": 4498
+    },
+    {
+      "period": "2017-09",
+      "total": 6866,
+      "new_units": 2388,
+      "existing_units": 4495
+    },
+    {
+      "period": "2017-10",
+      "total": 6896,
+      "new_units": 2390,
+      "existing_units": 4511
+    },
+    {
+      "period": "2017-11",
+      "total": 6940,
+      "new_units": 2390,
+      "existing_units": 4546
+    },
+    {
+      "period": "2017-12",
+      "total": 6989,
+      "new_units": 2390,
+      "existing_units": 4591
+    },
+    {
+      "period": "2018-01",
+      "total": 7028,
+      "new_units": 2389,
+      "existing_units": 4635
+    },
+    {
+      "period": "2018-02",
+      "total": 7050,
+      "new_units": 2384,
+      "existing_units": 4667
+    },
+    {
+      "period": "2018-03",
+      "total": 7051,
+      "new_units": 2373,
+      "existing_units": 4683
+    },
+    {
+      "period": "2018-04",
+      "total": 7037,
+      "new_units": 2360,
+      "existing_units": 4688
+    },
+    {
+      "period": "2018-05",
+      "total": 7029,
+      "new_units": 2359,
+      "existing_units": 4689
+    },
+    {
+      "period": "2018-06",
+      "total": 7046,
+      "new_units": 2385,
+      "existing_units": 4694
+    },
+    {
+      "period": "2018-07",
+      "total": 7107,
+      "new_units": 2447,
+      "existing_units": 4706
+    },
+    {
+      "period": "2018-08",
+      "total": 7214,
+      "new_units": 2544,
+      "existing_units": 4724
+    },
+    {
+      "period": "2018-09",
+      "total": 7356,
+      "new_units": 2666,
+      "existing_units": 4743
+    },
+    {
+      "period": "2018-10",
+      "total": 7510,
+      "new_units": 2794,
+      "existing_units": 4755
+    },
+    {
+      "period": "2018-11",
+      "total": 7654,
+      "new_units": 2911,
+      "existing_units": 4758
+    },
+    {
+      "period": "2018-12",
+      "total": 7776,
+      "new_units": 3003,
+      "existing_units": 4758
+    },
+    {
+      "period": "2019-01",
+      "total": 7870,
+      "new_units": 3066,
+      "existing_units": 4763
+    },
+    {
+      "period": "2019-02",
+      "total": 7944,
+      "new_units": 3108,
+      "existing_units": 4782
+    },
+    {
+      "period": "2019-03",
+      "total": 8006,
+      "new_units": 3138,
+      "existing_units": 4816
+    },
+    {
+      "period": "2019-04",
+      "total": 8069,
+      "new_units": 3168,
+      "existing_units": 4857
+    },
+    {
+      "period": "2019-05",
+      "total": 8136,
+      "new_units": 3207,
+      "existing_units": 4890
+    },
+    {
+      "period": "2019-06",
+      "total": 8201,
+      "new_units": 3257,
+      "existing_units": 4906
+    },
+    {
+      "period": "2019-07",
+      "total": 8257,
+      "new_units": 3316,
+      "existing_units": 4898
+    },
+    {
+      "period": "2019-08",
+      "total": 8294,
+      "new_units": 3375,
+      "existing_units": 4871
+    },
+    {
+      "period": "2019-09",
+      "total": 8310,
+      "new_units": 3424,
+      "existing_units": 4834
+    },
+    {
+      "period": "2019-10",
+      "total": 8296,
+      "new_units": 3459,
+      "existing_units": 4797
+    },
+    {
+      "period": "2019-11",
+      "total": 8243,
+      "new_units": 3476,
+      "existing_units": 4767
+    },
+    {
+      "period": "2019-12",
+      "total": 8149,
+      "new_units": 3479,
+      "existing_units": 4737
+    },
+    {
+      "period": "2020-01",
+      "total": 8032,
+      "new_units": 3473,
+      "existing_units": 4704
+    },
+    {
+      "period": "2020-02",
+      "total": 7928,
+      "new_units": 3475,
+      "existing_units": 4671
+    },
+    {
+      "period": "2020-03",
+      "total": 7876,
+      "new_units": 3495,
+      "existing_units": 4652
+    },
+    {
+      "period": "2020-04",
+      "total": 7912,
+      "new_units": 3535,
+      "existing_units": 4667
+    },
+    {
+      "period": "2020-05",
+      "total": 8051,
+      "new_units": 3586,
+      "existing_units": 4736
+    },
+    {
+      "period": "2020-06",
+      "total": 8286,
+      "new_units": 3634,
+      "existing_units": 4869
+    },
+    {
+      "period": "2020-07",
+      "total": 8589,
+      "new_units": 3669,
+      "existing_units": 5063
+    },
+    {
+      "period": "2020-08",
+      "total": 8922,
+      "new_units": 3688,
+      "existing_units": 5303
+    },
+    {
+      "period": "2020-09",
+      "total": 9260,
+      "new_units": 3701,
+      "existing_units": 5567
+    },
+    {
+      "period": "2020-10",
+      "total": 9596,
+      "new_units": 3725,
+      "existing_units": 5836
+    },
+    {
+      "period": "2020-11",
+      "total": 9943,
+      "new_units": 3788,
+      "existing_units": 6107
+    },
+    {
+      "period": "2020-12",
+      "total": 10313,
+      "new_units": 3902,
+      "existing_units": 6373
+    },
+    {
+      "period": "2021-01",
+      "total": 10698,
+      "new_units": 4061,
+      "existing_units": 6634
+    },
+    {
+      "period": "2021-02",
+      "total": 11097,
+      "new_units": 4252,
+      "existing_units": 6885
+    },
+    {
+      "period": "2021-03",
+      "total": 11504,
+      "new_units": 4451,
+      "existing_units": 7124
+    },
+    {
+      "period": "2021-04",
+      "total": 11905,
+      "new_units": 4640,
+      "existing_units": 7352
+    },
+    {
+      "period": "2021-05",
+      "total": 12275,
+      "new_units": 4798,
+      "existing_units": 7565
+    },
+    {
+      "period": "2021-06",
+      "total": 12587,
+      "new_units": 4913,
+      "existing_units": 7751
+    },
+    {
+      "period": "2021-07",
+      "total": 12806,
+      "new_units": 4976,
+      "existing_units": 7894
+    },
+    {
+      "period": "2021-08",
+      "total": 12902,
+      "new_units": 4983,
+      "existing_units": 7972
+    },
+    {
+      "period": "2021-09",
+      "total": 12844,
+      "new_units": 4930,
+      "existing_units": 7968
+    },
+    {
+      "period": "2021-10",
+      "total": 12623,
+      "new_units": 4820,
+      "existing_units": 7872
+    },
+    {
+      "period": "2021-11",
+      "total": 12261,
+      "new_units": 4666,
+      "existing_units": 7688
+    },
+    {
+      "period": "2021-12",
+      "total": 11809,
+      "new_units": 4483,
+      "existing_units": 7439
+    },
+    {
+      "period": "2022-01",
+      "total": 11323,
+      "new_units": 4288,
+      "existing_units": 7158
+    },
+    {
+      "period": "2022-02",
+      "total": 10836,
+      "new_units": 4093,
+      "existing_units": 6869
+    },
+    {
+      "period": "2022-03",
+      "total": 10359,
+      "new_units": 3901,
+      "existing_units": 6595
+    },
+    {
+      "period": "2022-04",
+      "total": 9903,
+      "new_units": 3713,
+      "existing_units": 6338
+    },
+    {
+      "period": "2022-05",
+      "total": 9466,
+      "new_units": 3523,
+      "existing_units": 6094
+    },
+    {
+      "period": "2022-06",
+      "total": 9043,
+      "new_units": 3329,
+      "existing_units": 5858
+    },
+    {
+      "period": "2022-07",
+      "total": 8634,
+      "new_units": 3135,
+      "existing_units": 5617
+    },
+    {
+      "period": "2022-08",
+      "total": 8234,
+      "new_units": 2951,
+      "existing_units": 5366
+    },
+    {
+      "period": "2022-09",
+      "total": 7850,
+      "new_units": 2785,
+      "existing_units": 5108
+    },
+    {
+      "period": "2022-10",
+      "total": 7493,
+      "new_units": 2645,
+      "existing_units": 4850
+    },
+    {
+      "period": "2022-11",
+      "total": 7164,
+      "new_units": 2531,
+      "existing_units": 4611
+    },
+    {
+      "period": "2022-12",
+      "total": 6863,
+      "new_units": 2444,
+      "existing_units": 4398
+    },
+    {
+      "period": "2023-01",
+      "total": 6599,
+      "new_units": 2386,
+      "existing_units": 4218
+    },
+    {
+      "period": "2023-02",
+      "total": 6393,
+      "new_units": 2355,
+      "existing_units": 4069
+    },
+    {
+      "period": "2023-03",
+      "total": 6252,
+      "new_units": 2354,
+      "existing_units": 3945
+    },
+    {
+      "period": "2023-04",
+      "total": 6179,
+      "new_units": 2380,
+      "existing_units": 3839
+    },
+    {
+      "period": "2023-05",
+      "total": 6178,
+      "new_units": 2425,
+      "existing_units": 3745
+    },
+    {
+      "period": "2023-06",
+      "total": 6250,
+      "new_units": 2482,
+      "existing_units": 3665
+    },
+    {
+      "period": "2023-07",
+      "total": 6392,
+      "new_units": 2548,
+      "existing_units": 3607
+    },
+    {
+      "period": "2023-08",
+      "total": 6598,
+      "new_units": 2622,
+      "existing_units": 3582
+    },
+    {
+      "period": "2023-09",
+      "total": 6845,
+      "new_units": 2712,
+      "existing_units": 3598
+    },
+    {
+      "period": "2023-10",
+      "total": 7112,
+      "new_units": 2829,
+      "existing_units": 3666
+    },
+    {
+      "period": "2023-11",
+      "total": 7393,
+      "new_units": 2982,
+      "existing_units": 3786
+    },
+    {
+      "period": "2023-12",
+      "total": 7674,
+      "new_units": 3172,
+      "existing_units": 3949
+    },
+    {
+      "period": "2024-01",
+      "total": 7944,
+      "new_units": 3383,
+      "existing_units": 4138
+    },
+    {
+      "period": "2024-02",
+      "total": 8184,
+      "new_units": 3588,
+      "existing_units": 4335
+    },
+    {
+      "period": "2024-03",
+      "total": 8382,
+      "new_units": 3758,
+      "existing_units": 4521
+    },
+    {
+      "period": "2024-04",
+      "total": 8523,
+      "new_units": 3863,
+      "existing_units": 4689
+    },
+    {
+      "period": "2024-05",
+      "total": 8587,
+      "new_units": 3891,
+      "existing_units": 4840
+    },
+    {
+      "period": "2024-06",
+      "total": 8570,
+      "new_units": 3844,
+      "existing_units": 4984
+    },
+    {
+      "period": "2024-07",
+      "total": 8482,
+      "new_units": 3745,
+      "existing_units": 5123
+    },
+    {
+      "period": "2024-08",
+      "total": 8347,
+      "new_units": 3621,
+      "existing_units": 5256
+    },
+    {
+      "period": "2024-09",
+      "total": 8199,
+      "new_units": 3496,
+      "existing_units": 5367
+    },
+    {
+      "period": "2024-10",
+      "total": 8070,
+      "new_units": 3387,
+      "existing_units": 5436
+    },
+    {
+      "period": "2024-11",
+      "total": 7979,
+      "new_units": 3296,
+      "existing_units": 5446
+    },
+    {
+      "period": "2024-12",
+      "total": 7928,
+      "new_units": 3216,
+      "existing_units": 5396
+    },
+    {
+      "period": "2025-01",
+      "total": 7899,
+      "new_units": 3137,
+      "existing_units": 5295
+    },
+    {
+      "period": "2025-02",
+      "total": 7866,
+      "new_units": 3055,
+      "existing_units": 5167
+    },
+    {
+      "period": "2025-03",
+      "total": 7814,
+      "new_units": 2971,
+      "existing_units": 5032
+    },
+    {
+      "period": "2025-04",
+      "total": 7740,
+      "new_units": 2898,
+      "existing_units": 4911
+    },
+    {
+      "period": "2025-05",
+      "total": 7646,
+      "new_units": 2845,
+      "existing_units": 4810
+    },
+    {
+      "period": "2025-06",
+      "total": 7543,
+      "new_units": 2814,
+      "existing_units": 4725
+    },
+    {
+      "period": "2025-07",
+      "total": 7448,
+      "new_units": 2802,
+      "existing_units": 4657
+    },
+    {
+      "period": "2025-08",
+      "total": 7367,
+      "new_units": 2800,
+      "existing_units": 4602
+    },
+    {
+      "period": "2025-09",
+      "total": 7305,
+      "new_units": 2796,
+      "existing_units": 4565
+    },
+    {
+      "period": "2025-10",
+      "total": 7262,
+      "new_units": 2786,
+      "existing_units": 4552
+    },
+    {
+      "period": "2025-11",
+      "total": 7244,
+      "new_units": 2774,
+      "existing_units": 4565
+    },
+    {
+      "period": "2025-12",
+      "total": 7255,
+      "new_units": 2772,
+      "existing_units": 4599
+    },
+    {
+      "period": "2026-01",
+      "total": 7298,
+      "new_units": 2794,
+      "existing_units": 4644
+    },
+    {
+      "period": "2026-02",
+      "total": 7371,
+      "new_units": 2847,
+      "existing_units": 4683
+    },
+    {
+      "period": "2026-03",
+      "total": 7465,
+      "new_units": 2928,
+      "existing_units": 4703
+    },
+    {
+      "period": "2026-04",
+      "total": 7576,
+      "new_units": 3025,
+      "existing_units": 4701
+    },
+    {
+      "period": "2026-05",
+      "total": 7702,
+      "new_units": 3126,
+      "existing_units": 4681
+    },
+    {
+      "period": "2026-06",
+      "total": 7837,
+      "new_units": 3225,
+      "existing_units": 4649
+    },
+    {
+      "period": "2026-07",
+      "total": 7961,
+      "new_units": 3314,
+      "existing_units": 4615
+    },
+    {
+      "period": "2026-08",
+      "total": 8056,
+      "new_units": 3395,
+      "existing_units": 4583
+    },
+    {
+      "period": "2026-09",
+      "total": 8105,
+      "new_units": 3464,
+      "existing_units": 4555
+    },
+    {
+      "period": "2026-10",
+      "total": 8097,
+      "new_units": 3521,
+      "existing_units": 4531
+    }
+  ],
+  "unsold_by_city": {
+    "snapshot_date": "2026-10",
+    "source_url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2026/398/04_26_398b.pdf",
+    "report_id": "398/2026",
+    "confidence": "high",
+    "cities": [
+      {
+        "city": "ירושלים",
+        "units": 10611
+      },
+      {
+        "city": "תל אביב-יפו",
+        "units": 10088
+      },
+      {
+        "city": "בת ים",
+        "units": 5319
+      },
+      {
+        "city": "רמת גן",
+        "units": 4032
+      },
+      {
+        "city": "אשדוד",
+        "units": 3457
+      },
+      {
+        "city": "חיפה",
+        "units": 3436
+      },
+      {
+        "city": "נתניה",
+        "units": 3120
+      },
+      {
+        "city": "בית שמש",
+        "units": 3109
+      },
+      {
+        "city": "פתח תקווה",
+        "units": 2981
+      },
+      {
+        "city": "הרצלייה",
+        "units": 1746
+      },
+      {
+        "city": "ראשון לציון",
+        "units": 1677
+      },
+      {
+        "city": "רחובות",
+        "units": 1528
+      },
+      {
+        "city": "בני ברק",
+        "units": 1274
+      },
+      {
+        "city": "אשקלון",
+        "units": 1036
+      },
+      {
+        "city": "חולון",
+        "units": 957
+      },
+      {
+        "city": "באר שבע",
+        "units": 926
+      },
+      {
+        "city": "חדרה",
+        "units": 492
+      },
+      {
+        "city": "מודיעין-מכבים-רעות",
+        "units": 85
+      }
+    ]
+  }
 }

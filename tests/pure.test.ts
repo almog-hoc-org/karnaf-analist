@@ -5,6 +5,7 @@ import { matchCityName } from "@/lib/cityLookup";
 import { lockAgeMs, acquire, release, waitFor } from "@/lib/nightLock";
 import { sameSale, maxWindowDays, SAME_ADDRESS } from "@/lib/dupeRules";
 import { govmapEndDate } from "@/lib/govmapDeals";
+import { parseIndexResponse, fillYoy, annualFromIndex, findTable, TABLE_TITLES, parseSoldTable, parseTrendTable, parseUnsoldTable, parseNameValueTable, snapshotOf, buildSeries, inputsProblem, type IndexPoint, type SeriesInputs } from "@/lib/cbsSeries";
 import { monthsApart, isComparable, pickComps, quantile, iqr, percentileOf, timeAdjust, timeAdjustAny, compStats, verdict, compConfidence, type DealLike } from "@/lib/dealAnalysis";
 import { parseParcelKey, cleanHood, overParcelFromRows, latestResource } from "@/lib/parcelAddresses";
 import fs from "fs";
@@ -2745,5 +2746,106 @@ describe("one deal against its comparables (lib/dealAnalysis)", () => {
     expect(compConfidence(5)).toBe("low");
     expect(compConfidence(10)).toBe("medium");
     expect(compConfidence(30)).toBe("high");
+  });
+});
+
+describe("CBS national series (lib/cbsSeries)", () => {
+  // the shapes of the 12/2026 release 398/2026 and of api.cbs.gov.il, cut down
+  const SOLD = [
+    ["Central Bureau of Statistics", null, "הלשכה המרכזית לסטטיסטיקה"],
+    ["לוח 1.  דירות בעסקאות נדל\"ן  "],
+    [" Existing dwellings sold", null, "דירות יד שנייה שנמכרו", null, "מזה: דירות חדשות שנמכרו בסיבסוד ממשלתי", " New dwellings sold", null, "דירות חדשות שנמכרו", null, " Total dwellings sold", null, "סה\"כ דירות שנמכרו"],
+    ["Trend1", "מגמה1", "נתונים מנוכי עונתיות1", "נתונים מקוריים", null, "Trend1", "מגמה1", "נתונים מנוכי עונתיות1", "נתונים מקוריים", "Trend1", "מגמה1", "נתונים מנוכי עונתיות1", "נתונים מקוריים"],
+    [null, null, null, 57179, 9544, 0, null, null, 45322, 0, null, null, 102501, null, null, null, 2024],
+    [4.8, 4138, 4433, 4820, 986, 6.7, 3383, 3806, 3905, 3.5, 7944, 8240, 8725, 1, null, null, 2024],
+    [4.7, 4335, 4489, 4595, 949, 6.1, 3588, 3705, 3733, 3, 8184, 8194, 8328, 2],
+    [-0.6, 4555, 4766, 3626, 874, 2, 3464, 3420, 2670, 0.6, 8105, 8187, 6296, 9, null, null, 2026],
+    [-0.5, 4531, 4626, 3771, 871, 1.6, 3521, 3563, 3155, -0.1, 8097, 8189, 6926, 10],
+    [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "1. נתונים מנוכי עונתיות"],
+  ];
+  const UNSOLD = [
+    ["לוח 2. דירות חדשות שנותרו למכירה וחודשי היצע"],
+    ["חודשי היצע על פי שיעורי מכירות2, לפי המגמה", "New dwellings still for sale at the end of period", null, "דירות חדשות שנותרו למכירה בסוף התקופה"],
+    ["Months' supply", "Trend1", "מגמה1", "נתונים מנוכי עונתיות1", "נתונים מקוריים"],
+    [19.4, 1.3, 65644, 66393, 68632, null, 1, 2024],
+    [24.6, 0.3, 86584, 86610, 84585, null, 10, 2026],
+  ];
+  const TREND = [
+    ["תרשים 2– סך דירות שנמכרו, נתוני מגמה, ינואר 2016-אוקטובר 2026"],
+    ["שנה", "חודש", "סך הכל", "דירות חדשות", "דירות יד שנייה"],
+    [2016, 1, 7886, 2705, 5163],
+    [null, 2, 7959, 2771, 5183],
+    [2026, 10, 8097, 3521, 4531],
+  ];
+  const CITY = [
+    ["הלשכה המרכזית לסטטיסטיקה", "Central Bureau of Statistics"],
+    ["תרשים 5 - דירות חדשות שנותרו למכירה בערים הגדולות המונות יותר מ-100 אלף תושבים, אוקטובר 2026"],
+    ["שם יישוב", "סך דירות שנותרו למכירה"],
+    ["תל אביב -יפו", 10088],
+    ["אזור יהודה והשומרון*", 2899],
+  ];
+
+  it("finds a table by the title written inside it, not by its file number", () => {
+    const tables = [{ name: "t9.xlsx", rows: TREND }, { name: "t1.xlsx", rows: SOLD }];
+    expect(findTable(tables, TABLE_TITLES.sold)?.name).toBe("t1.xlsx");
+    expect(findTable(tables, TABLE_TITLES.trend)?.name).toBe("t9.xlsx");
+    expect(findTable(tables, TABLE_TITLES.unsold)).toBeNull();
+  });
+  it("reads the original data of the three groups, years carried down the rows", () => {
+    const { months, years } = parseSoldTable(SOLD);
+    expect(years).toEqual([{ year: 2024, total: 102501, neww: 45322, existing: 57179, subsidized: 9544 }]);
+    expect(months.map((m) => `${m.year}-${m.month}:${m.total}`)).toEqual(["2024-1:8725", "2024-2:8328", "2026-9:6296", "2026-10:6926"]);
+    expect(months.at(-1)).toMatchObject({ neww: 3155, existing: 3771, subsidized: 871 });
+  });
+  it("reads the trend, the unsold stock and the name/value charts", () => {
+    expect(parseTrendTable(TREND).at(-1)).toEqual({ year: 2026, month: 10, total: 8097, neww: 3521, existing: 4531 });
+    expect(parseTrendTable(TREND)[1]).toMatchObject({ year: 2016, month: 2 });
+    expect(parseUnsoldTable(UNSOLD).at(-1)).toEqual({ year: 2026, month: 10, trend: 86584, original: 84585, monthsSupply: 24.6 });
+    expect(parseNameValueTable(CITY)).toEqual([{ name: "תל אביב-יפו", value: 10088 }, { name: "אזור יהודה והשומרון", value: 2899 }]);
+    expect(snapshotOf(CITY)).toBe("2026-10");
+  });
+
+  const api = (pts: Array<[number, number, number | null, number | null, number]>) =>
+    ({ month: [{ code: 40010, name: "מחירי דירות", date: pts.map(([year, month, percent, percentYear, value]) => ({ year, month, percent, percentYear, currBase: { baseDesc: "1993 ממוצע", value } })) }] });
+
+  it("maps the index API, oldest first, and a year as December on December", () => {
+    const { points } = parseIndexResponse(api([[2026, 2, 0.1, -1.2, 590], [2025, 12, 0.3, -1, 585], [2026, 1, 0.2, -1.1, 588], [2024, 12, 0.5, 7.7, 590]]));
+    expect(points.map((p) => `${p.year}-${p.month}`)).toEqual(["2024-12", "2025-12", "2026-1", "2026-2"]);
+    expect(annualFromIndex(points)).toEqual([
+      { year: 2024, pct: 7.7, throughMonth: null },
+      { year: 2025, pct: -1, throughMonth: null },
+      { year: 2026, pct: -1.2, throughMonth: 2 },
+    ]);
+  });
+  it("fills an empty year-on-year from the level, on the same base only", () => {
+    const p = (year: number, month: number, value: number, base = "2017 אוקטובר"): IndexPoint => ({ year, month, mom: null, yoy: null, value, base });
+    const out = fillYoy([p(2025, 9, 500), p(2026, 9, 510), p(2026, 8, 400, "other")]);
+    expect(out[1].yoy).toBe(2);
+    expect(out[2].yoy).toBeNull();
+  });
+  it("refuses a thin collection and keeps what the release no longer carries", () => {
+    const idx = (n: number): IndexPoint[] => Array.from({ length: n }, (_, k) => ({ year: 2024 + Math.floor(k / 12), month: (k % 12) + 1, mom: 0.1, yoy: 1, value: 100 + k, base: "b" }));
+    const inputs: SeriesInputs = {
+      hpi: idx(30), hpiNew: [], districts: [], constructionInput: idx(30),
+      sold: parseSoldTable(SOLD), trend: parseTrendTable(TREND), unsold: parseUnsoldTable(UNSOLD),
+      unsoldByDistrict: [], unsoldByCity: parseNameValueTable(CITY), unsoldSnapshot: "2026-10",
+      release: { no: "398/2026", date: "2026-12-10", url: "u" }, apiUrl: "a", today: "2026-12-17",
+    };
+    expect(inputsProblem(inputs)).toBe("טבלת הדירות שנמכרו לא נקראה"); // only 4 months in the cut-down table
+    expect(inputsProblem({ ...inputs, hpi: idx(10) })).toMatch(/מדד מחירי הדירות/);
+    const out = buildSeries({
+      yearly_avg_prices_by_city: [{ city: "x" }],
+      transactions_summary_by_year: [{ year: 2023, total_transactions: 66590 }],
+      housing_price_index_annual: [{ year: 2016, annual_yoy_pct: 8 }],
+    }, inputs);
+    expect(out.yearly_avg_prices_by_city).toEqual([{ city: "x" }]);
+    expect((out.transactions_summary_by_year as Array<{ year: number; yoy_pct?: number }>).map((r) => [r.year, r.yoy_pct])).toEqual([[2023, undefined], [2024, 53.9]]);
+    expect((out.housing_price_index_annual as Array<{ year: number; annual_pct_change: number }>)[0]).toMatchObject({ year: 2016, annual_pct_change: 8 });
+    expect(out.unsold_by_city).toMatchObject({ snapshot_date: "2026-10", cities: [{ city: "תל אביב-יפו", units: 10088 }, { city: "אזור יהודה והשומרון", units: 2899 }] });
+    expect((out.stock_unsold_apartments_recent as Array<{ snapshot_date: string; national_unsold_new: number }>).at(-1)).toMatchObject({ snapshot_date: "2026-10", national_unsold_new: 86584 });
+  });
+  it("is collected nightly, next to the other CBS sources", () => {
+    const ids = SOURCES.map((s) => s.id);
+    expect(ids.indexOf("cbs-series")).toBe(ids.indexOf("cbs-starts") + 1);
   });
 });

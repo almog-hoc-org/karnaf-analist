@@ -146,6 +146,17 @@ export const SOURCES: CollectorSource[] = [
     timeoutMs: 10 * MINUTE,
   },
   {
+    id: "cbs-series",
+    cmd: "npx",
+    args: ["tsx", "scripts/collect-cbs-series.ts"],
+    label: "סדרות ארציות — מדד מחירי הדירות, תשומות בנייה, עסקאות ומלאי (למ״ס)",
+    why: "data/cbs_national_series.json from the CBS itself: the price-index API (housing prices, new dwellings, districts, residential construction input) and the latest release 'דירות בעסקאות נדל״ן' (dwellings sold new/second-hand, the trend since 2016, new dwellings still for sale by district and by large city). The file was edited by hand until 12/2026 and stood still from May. Writes only when a new month or release appeared; a thin collection writes nothing. See lib/cbsSeries.ts.",
+    host: "https://api.cbs.gov.il",
+    // the API's root does not answer; its catalog does, as JSON
+    probe: { url: "https://api.cbs.gov.il/index/catalog/subject?id=45&format=json&lang=he", expectJson: true },
+    timeoutMs: 10 * MINUTE,
+  },
+  {
     id: "national-completions",
     cmd: "python3",
     args: ["scripts/import_national_completions.py"],

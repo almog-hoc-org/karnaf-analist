@@ -37,6 +37,7 @@ import Link from "next/link";
 import SourceBadge from "@/components/SourceBadge";
 import InfoTip from "@/components/InfoTip";
 import { getSectionOrder } from "@/lib/sectionOrder";
+import { unsoldForCity } from "@/lib/cbsNationalSeries";
 import Button, { buttonClass } from "@/components/ui/Button";
 import CoverageNotice from "@/components/CoverageNotice";
 import { assessCoverage } from "@/lib/coverage";
@@ -85,6 +86,13 @@ function formatPct(value: number | null): string {
   if (value === null) return "—";
   const sign = value >= 0 ? "+" : "";
   return `${sign}${value.toFixed(1)}%`;
+}
+
+const HE_MONTHS = ["ינואר", "פברואר", "מרס", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"];
+/** "2026-10" → "אוקטובר 2026" */
+function fromYm(v: string): string {
+  const [y, m] = v.split("-").map(Number);
+  return m >= 1 && m <= 12 ? `${HE_MONTHS[m - 1]} ${y}` : v;
 }
 
 function formatNumber(value: number | null, decimals = 0): string {
@@ -343,6 +351,8 @@ export default async function CityPage({ params, searchParams }: PageProps) {
     loadCityCleaningCounts(cityName),
     cityClassificationRate(cityName),
   ]);
+  // the latest CBS figure for this city's unsold new dwellings (cities of 100k+ only)
+  const cbsUnsold = unsoldForCity(cityName);
   const [urbanRenewalProjects, subsidizedYears, neighborhoods, mapGeometry] = await Promise.all([
     cityUrbanRenewalProjects(cityName),
     citySubsidizedYears(cityName),
@@ -992,7 +1002,7 @@ export default async function CityPage({ params, searchParams }: PageProps) {
       )}
 
       {/* Sales Inventory */}
-      {salesData && (
+      {(salesData || cbsUnsold) && (
         <section data-track-section="inventory" className="mb-10" {...sec("inventory")}>
           <div className="section-header">
             <div className="section-header-icon"><Icon name="package" size="1em" /></div>
@@ -1001,6 +1011,17 @@ export default async function CityPage({ params, searchParams }: PageProps) {
               <p>מקור: למ&quot;ס — סקר בנייה, פרסומי מכירות דירות חדשות</p>
             </div>
           </div>
+          {cbsUnsold && (
+            <div className="kpi-card glow-indigo mb-3">
+              <p className="stat-label mb-2">דירות חדשות שנותרו למכירה — {fromYm(cbsUnsold.snapshot)}</p>
+              <p className="stat-value text-slate-900">{formatNumber(cbsUnsold.units)}</p>
+              <p className="text-2xs text-slate-400 mt-1">
+                הפרסום האחרון של הלמ&quot;ס (הודעה {cbsUnsold.reportId}, ״דירות בעסקאות נדל״ן״) ·{" "}
+                <a href={cbsUnsold.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-indigo-700">למקור ↗</a>
+              </p>
+            </div>
+          )}
+          {salesData && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div className="kpi-card glow-indigo">
               <p className="stat-label mb-2">מלאי לא מכור 2025</p>
@@ -1018,6 +1039,7 @@ export default async function CityPage({ params, searchParams }: PageProps) {
               <p className="text-2xs text-slate-400 mt-1">שנים</p>
             </div>
           </div>
+          )}
         </section>
       )}
 
