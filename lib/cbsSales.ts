@@ -113,12 +113,18 @@ export function loadCbsSales(): CbsSalesData | null {
   if (withSplit.length >= 2) {
     const a = withSplit[withSplit.length - 2], b = lastSplit;
     if (a.newSharePct != null && b.newSharePct != null && latestQuarter?.newSharePct != null) {
-      insights.push(`נתח הדירות החדשות מתכווץ: ${a.newSharePct}% (${a.year}) → ${b.newSharePct}% (${b.year}) → ${latestQuarter.newSharePct}% ברבעון האחרון.`);
+      // the verb follows the numbers — the sentence was written for a year the share fell
+      const end = latestQuarter.newSharePct, mid = b.newSharePct;
+      const verb = end > mid + 1 ? "עולה" : end < mid - 1 ? "מתכווץ" : "יציב";
+      insights.push(`נתח הדירות החדשות ${verb}: ${a.newSharePct}% (${a.year}) → ${mid}% (${b.year}) → ${end}% ברבעון האחרון.`);
     }
   }
   if (unsoldNew && unsoldNew.units > 0) {
     const moi = unsoldNew.monthsOfInventory ? ` (${unsoldNew.monthsOfInventory} חודשי היצע)` : "";
-    insights.push(`מלאי הדירות החדשות הלא-מכורות בשיא: ${unsoldNew.units.toLocaleString("he-IL")} יח׳${moi} — עודף היצע בשוק החדש.`);
+    // "a record" only when no earlier snapshot in the file was higher
+    const peak = Math.max(...stockArr.map((s) => num(s.national_unsold_new) ?? 0));
+    const level = unsoldNew.units >= peak ? "בשיא" : "ברמה גבוהה";
+    insights.push(`מלאי הדירות החדשות הלא-מכורות ${level}: ${unsoldNew.units.toLocaleString("he-IL")} יח׳${moi} — עודף היצע בשוק החדש.`);
   }
 
   const reportIds = [

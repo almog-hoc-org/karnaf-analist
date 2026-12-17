@@ -98,7 +98,7 @@ export default function CbsSalesChart({ data }: { data: CbsSalesData }) {
 
       <p className="mt-3 border-t border-slate-100 pt-2 text-2xs text-slate-400">
         מקור: הלמ״ס{data.reportIds.length ? ` · ${data.reportIds.join(" · ")}` : ""}
-        {data.updatedAt ? ` · עודכן ${data.updatedAt}` : ""} · פילוח חדשות/יד-שנייה מתפרסם שנתית ורבעונית (לא חודשית).
+        {data.updatedAt ? ` · עודכן ${data.updatedAt}` : ""} · מתעדכן אוטומטית מהפרסום החודשי של הלמ״ס ״דירות בעסקאות נדל״ן״.
       </p>
     </div>
   );
