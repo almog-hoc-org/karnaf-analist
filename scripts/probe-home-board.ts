@@ -33,20 +33,30 @@ const BOARD_HEADING = "שינויי מחיר — לבחירתך";
 const HOT_HEADING = "ערים חמות";
 
 async function main(): Promise<number> {
-  let html: string;
-  try {
-    const res = await fetch(URL_, {
-      headers: { "user-agent": "karnaf-probe/1.0" },
-      signal: AbortSignal.timeout(30_000),
-    });
-    if (!res.ok) {
-      console.error(`FAIL: ${URL_} returned HTTP ${res.status}`);
-      return 1;
+  let html = "";
+  // The first render after a deploy builds every cache from cold and can pass
+  // 30 seconds (17.12.2026: the deploy failed on that alone, the page answering
+  // in a second a minute later). One retry with a longer limit, not a loop.
+  for (const [attempt, limitMs] of [[1, 30_000], [2, 90_000]] as const) {
+    try {
+      const res = await fetch(URL_, {
+        headers: { "user-agent": "karnaf-probe/1.0" },
+        signal: AbortSignal.timeout(limitMs),
+      });
+      if (!res.ok) {
+        console.error(`FAIL: ${URL_} returned HTTP ${res.status}`);
+        return 1;
+      }
+      html = await res.text();
+      break;
+    } catch (e) {
+      const why = e instanceof Error ? e.message : String(e);
+      if (attempt === 2) {
+        console.error(`FAIL: could not fetch ${URL_} — ${why}`);
+        return 1;
+      }
+      console.log(`  ניסיון ראשון נכשל (${why}) — מנסה שוב`);
     }
-    html = await res.text();
-  } catch (e) {
-    console.error(`FAIL: could not fetch ${URL_} — ${e instanceof Error ? e.message : String(e)}`);
-    return 1;
   }
 
   console.log(`נבדק: ${URL_}  ·  ${(html.length / 1024).toFixed(0)}KB`);
