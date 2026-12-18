@@ -259,8 +259,12 @@ export const SOURCES: CollectorSource[] = [
     label: "עסקאות חדשות מפנקס מיסוי מקרקעין → לאתר, עם כתובת לפי חלקה",
     why: "Register rows that are whole apartments and that no deal of ours reports (±1 day, same amount exact or to the thousand) become deals of ours, source 'mekarkein' — the months our own collectors cannot reach from this server. Address from our deals in the same flat or parcel, else from the govmap mirror's agreed address per flat or parcel (parcel_addresses), else from the parcel→address table (over_parcel_addresses, collector over-addresses) — one unambiguous address only; per-parcel HTTP lookups only when that table is absent. Off until KARNAF_MEKARKEIN_PROMOTE=1 (on top of KARNAF_MEKARKEIN_ENABLED). Runs after mekarkein-match. See lib/mekarkeinPromote.ts.",
     host: "https://www.over.org.il",
+    // The register's dataset API, as mekarkein-deals probes it — not the
+    // archive's /api/nadlan endpoints: parcels are read from the tables now,
+    // and /api/nadlan/stats answering 503 ("the archive is busy", 18.12.2026)
+    // skipped the whole run and marked the site unhealthy for nothing.
     probe: {
-      url: "https://www.over.org.il/api/nadlan/stats",
+      url: "https://www.over.org.il/api/v1/datasets/fd06f5ae-8a4f-4120-b275-8a514ad23499",
       method: "GET",
       expectJson: true,
     },
