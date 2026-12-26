@@ -15,6 +15,9 @@
 # Called by deploy/karnaf-alert@.service (OnFailure= of every karnaf unit) and
 # by scripts/heal-container.sh. With no RESEND_API_KEY it prints and exits 0:
 # an alert that cannot be sent must never turn into a second failure.
+#
+# OFF unless KARNAF_OPERATOR_EMAILS=1 (operator's decision, 12/2026; the same
+# switch as lib/notify.ts): the alert is printed to the journal, not emailed.
 set -uo pipefail
 
 ENV_FILE="${KARNAF_ENV_FILE:-/opt/karnaf/.env.production}"
@@ -23,6 +26,7 @@ read_env() { grep -E "^$1=" "$ENV_FILE" 2>/dev/null | tail -1 | cut -d= -f2- | s
 KEY="${RESEND_API_KEY:-$(read_env RESEND_API_KEY)}"
 FROM="${NOTIFY_FROM_EMAIL:-$(read_env NOTIFY_FROM_EMAIL)}"
 TO="${NOTIFY_TO_EMAIL:-$(read_env NOTIFY_TO_EMAIL)}"
+ON="${KARNAF_OPERATOR_EMAILS:-$(read_env KARNAF_OPERATOR_EMAILS)}"
 HOST_NAME="$(hostname 2>/dev/null || echo server)"
 
 if [ "${1:-}" = "--unit" ]; then
@@ -37,6 +41,11 @@ else
 fi
 
 echo "▸ alert: $SUBJECT"
+if [ "$ON" != "1" ]; then
+  echo "  (KARNAF_OPERATOR_EMAILS is not 1 — printed only)"
+  printf '%s\n' "$BODY"
+  exit 0
+fi
 if [ -z "$KEY" ] || [ -z "$FROM" ] || [ -z "$TO" ]; then
   echo "  (RESEND_API_KEY / NOTIFY_FROM_EMAIL / NOTIFY_TO_EMAIL not set — printed only)"
   printf '%s\n' "$BODY"

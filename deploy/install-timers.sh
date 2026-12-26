@@ -8,9 +8,10 @@
 #   02:30      karnaf-pipeline  cleans, classifies, aggregates and verifies it
 #   Sun 04:30  karnaf-backup    publishes both databases to GitHub Releases
 #   Sun 08:00  karnaf-digest    emails followed-city summaries to opted-in users
-#   Sun 07:00  karnaf-ops-report emails the operator the weekly health + product report
+#   Sun 07:00  karnaf-ops-report the operator's weekly health + product report (*)
 #   every 2m   karnaf-heal      restarts the app container if it is unhealthy
-#   on failure karnaf-alert@    emails the operator when any unit above fails
+#   on failure karnaf-alert@    reports any unit above that fails (*)
+#   (*) emailed only with KARNAF_OPERATOR_EMAILS=1 in .env.production, else journal
 #
 # The order is the whole point. For a while only the second existed, so the site
 # re-derived a frozen snapshot every night — thoroughly, correctly, and without
@@ -54,11 +55,13 @@ ok "karnaf-backup   — ראשון 04:30 · גיבוי חוץ-שרתי"
 systemctl enable --now karnaf-digest.timer
 ok "karnaf-digest   — ראשון 08:00 · סיכום שבועי לערים במעקב"
 systemctl enable --now karnaf-heal.timer
-ok "karnaf-heal     — כל 2 דקות · אתחול קונטיינר unhealthy + מייל"
+ok "karnaf-heal     — כל 2 דקות · אתחול קונטיינר unhealthy"
 systemctl enable --now karnaf-ops-report.timer
 ok "karnaf-ops-report — ראשון 07:00 · דוח שבועי למפעיל"
 
-# alerts go by email from the host (scripts/alert.sh); say now if they cannot
+# alerts go by email from the host (scripts/alert.sh) when switched on; say now if they cannot
+grep -q '^KARNAF_OPERATOR_EMAILS="\?1' /opt/karnaf/.env.production 2>/dev/null \
+  || printf "  · מיילי מערכת כבויים (KARNAF_OPERATOR_EMAILS) — התראות נרשמות ביומן בלבד\n"
 grep -q '^RESEND_API_KEY=.\+' /opt/karnaf/.env.production 2>/dev/null \
   || printf "  \033[33m⚠\033[0m חסר RESEND_API_KEY ב-.env.production — התראות יודפסו ליומן בלבד, לא יישלחו במייל\n"
 command -v python3 >/dev/null || printf "  \033[33m⚠\033[0m python3 חסר — scripts/alert.sh צריך אותו לבניית המייל\n"

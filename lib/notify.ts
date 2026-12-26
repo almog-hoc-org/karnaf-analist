@@ -11,6 +11,12 @@
  *        NOTIFY_FROM_EMAIL=notifications@yourdomain.com  (must be verified in Resend)
  *
  * Without env vars, this module logs to console and skips sending — safe to run anywhere.
+ *
+ * SYSTEM MAIL IS OFF unless KARNAF_OPERATOR_EMAILS=1 (operator's decision,
+ * 12/2026): new-report notices, the weekly operator report and — in
+ * scripts/alert.sh — failure alerts go to the log instead of the inbox.
+ * Visitors' feedback (sendFeedbackNotification) and the users' weekly digest
+ * are not system mail and are not affected.
  */
 
 export interface ReportNotification {
@@ -39,6 +45,13 @@ function loadConfig(): NotifyConfig {
     fromEmail,
     enabled: Boolean(apiKey && toEmail),
   };
+}
+
+export const OPERATOR_EMAILS_OFF = "system emails are off (KARNAF_OPERATOR_EMAILS is not 1)";
+
+/** Whether the site may email the operator about itself — off by default. */
+export function operatorEmailsOn(): boolean {
+  return process.env.KARNAF_OPERATOR_EMAILS === "1";
 }
 
 function htmlEscape(s: string): string {
@@ -102,6 +115,10 @@ export async function sendReportNotification(n: ReportNotification): Promise<{
 }> {
   const cfg = loadConfig();
 
+  if (!operatorEmailsOn()) {
+    console.log(`📧 [NOTIFY:off] ${n.title} — ${n.source} — ${n.url}`);
+    return { sent: false, reason: OPERATOR_EMAILS_OFF };
+  }
   if (!cfg.enabled) {
     console.log("📧 [NOTIFY:console] New report detected — RESEND_API_KEY not configured.");
     console.log(`     Title: ${n.title}`);
@@ -142,7 +159,7 @@ export async function sendReportNotification(n: ReportNotification): Promise<{
 }
 
 export function isNotifyConfigured(): boolean {
-  return loadConfig().enabled;
+  return operatorEmailsOn() && loadConfig().enabled;
 }
 
 /**
@@ -151,6 +168,10 @@ export function isNotifyConfigured(): boolean {
  */
 export async function sendOperatorEmail(subject: string, html: string, text: string): Promise<{ sent: boolean; reason?: string }> {
   const cfg = loadConfig();
+  if (!operatorEmailsOn()) {
+    console.log(`📧 [NOTIFY:off] ${subject}\n${text}`);
+    return { sent: false, reason: OPERATOR_EMAILS_OFF };
+  }
   if (!cfg.enabled) {
     console.log(`📧 [NOTIFY:console] ${subject}\n${text}`);
     return { sent: false, reason: "RESEND_API_KEY or NOTIFY_TO_EMAIL not set in env" };

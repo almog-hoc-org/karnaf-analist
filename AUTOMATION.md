@@ -8,7 +8,7 @@ This project includes an automatic monitor that polls CBS and the Ministry of Fi
 |-----------|------|--------|
 | Source registry | `lib/sources.ts` | ✅ Ready — 20 sources tracked, each with monitor URL and publication schedule |
 | Report monitor | `lib/check-new-reports.ts` | ✅ Ready — polls all sources with `monitorUrl`, detects new publications |
-| Email notifier | `lib/notify.ts` | ✅ Ready — Resend-based, falls back to console logging if not configured |
+| Email notifier | `lib/notify.ts` | ✅ Ready — Resend-based. System mail (new/overdue reports, weekly operator report, failure alerts) is OFF unless `KARNAF_OPERATOR_EMAILS=1`; it goes to the log |
 | Deals cache builder | `lib/prefetch-deals.ts` | ✅ Ready — rebuilds deals/comparison cache |
 | Source detail pages | `app/sources/[id]/page.tsx` | ✅ Ready — click any source in `/sources` to see its data in our format |
 | Schedule predictor | `nextExpectedPublication()` in `lib/sources.ts` | ✅ Ready — shows "next expected" date on `/sources` |

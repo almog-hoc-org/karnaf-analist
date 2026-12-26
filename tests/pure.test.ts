@@ -1,4 +1,5 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { sendReportNotification, sendOperatorEmail, sendFeedbackNotification, isNotifyConfigured } from "@/lib/notify";
 import * as XLSX from "xlsx";
 import { safeNext } from "@/lib/safeRedirect";
 import { matchCityName } from "@/lib/cityLookup";
@@ -2847,5 +2848,35 @@ describe("CBS national series (lib/cbsSeries)", () => {
   it("is collected nightly, next to the other CBS sources", () => {
     const ids = SOURCES.map((s) => s.id);
     expect(ids.indexOf("cbs-series")).toBe(ids.indexOf("cbs-starts") + 1);
+  });
+});
+
+describe("system emails are off unless switched on (lib/notify)", () => {
+  afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+  const setup = (flag?: string) => {
+    vi.stubEnv("RESEND_API_KEY", "k"); vi.stubEnv("NOTIFY_TO_EMAIL", "a@b.co"); vi.stubEnv("NOTIFY_FROM_EMAIL", "c@b.co");
+    vi.stubEnv("KARNAF_OPERATOR_EMAILS", flag ?? "");
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    const f = vi.fn(async () => new Response("{}", { status: 200 }));
+    vi.stubGlobal("fetch", f);
+    return f;
+  };
+  const report = { title: "t", source: "s", url: "u", publishedAt: "2026-12-26" };
+  const feedback = { kind: "bug", message: "m", rating: null, email: null, path: null, city: null, viewState: null, viewport: null };
+
+  it("off: reports and operator mail never reach the provider; feedback still does", async () => {
+    const f = setup();
+    expect((await sendReportNotification(report)).sent).toBe(false);
+    expect((await sendOperatorEmail("s", "h", "t")).sent).toBe(false);
+    expect(isNotifyConfigured()).toBe(false);
+    expect(f).not.toHaveBeenCalled();
+    expect((await sendFeedbackNotification(feedback)).sent).toBe(true);
+    expect(f).toHaveBeenCalledTimes(1);
+  });
+  it("KARNAF_OPERATOR_EMAILS=1 sends both", async () => {
+    const f = setup("1");
+    expect((await sendReportNotification(report)).sent).toBe(true);
+    expect((await sendOperatorEmail("s", "h", "t")).sent).toBe(true);
+    expect(f).toHaveBeenCalledTimes(2);
   });
 });

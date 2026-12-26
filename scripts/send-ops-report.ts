@@ -13,7 +13,7 @@
 import { appDb } from "../lib/appDb";
 import { creditEconomy, topMisses, usageSummary } from "../lib/events";
 import { buildOpsReport, type OpsSnapshot } from "../lib/opsReport";
-import { sendOperatorEmail } from "../lib/notify";
+import { OPERATOR_EMAILS_OFF, sendOperatorEmail } from "../lib/notify";
 
 const dry = process.argv.includes("--dry-run");
 const BASE = `http://127.0.0.1:3000${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}`;
@@ -99,7 +99,8 @@ async function main() {
     return;
   }
   const res = await sendOperatorEmail(r.subject, r.html, r.text);
-  if (!res.sent) process.exitCode = res.reason?.includes("not set") ? 0 : 1;
+  // switched off or not configured is a normal end, not a failed unit
+  if (!res.sent) process.exitCode = res.reason === OPERATOR_EMAILS_OFF || res.reason?.includes("not set") ? 0 : 1;
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });
